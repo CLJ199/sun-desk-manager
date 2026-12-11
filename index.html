@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sun Desk Manager (demo)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2332271d'/%3E%3Cg fill='%23e2a93b'%3E%3Cpath d='M10 32A14 14 0 0 1 22.5 18.1V32ZM25.5 18.1A14 14 0 0 1 38 32H25.5ZM4 36H22.5V40H4ZM25.5 36H44V40H25.5Z'/%3E%3C/g%3E%3Cpath d='M24 14V8M13.3 19.9 9 15.6M34.7 19.9 39 15.6' stroke='%23e2a93b' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <!-- Stencil rising sun: the gaps are the "bridges" a cut stencil needs. -->
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 32A14 14 0 0 1 22.5 18.1V32ZM25.5 18.1A14 14 0 0 1 38 32H25.5ZM4 36H22.5V40H4ZM25.5 36H44V40H25.5Z"/>
+        <path class="rays" d="M24 13V7M12.7 19.2 8.5 15M35.3 19.2 39.5 15M6.4 28.6 1.8 27.8M41.6 28.6 46.2 27.8"/>
+      </svg>
+      <div><strong>Sun Desk Manager</strong><span>Proprietary Management System</span></div>
+    </div>
+    <nav>
+      <span class="group">Today</span>
+      <a href="#overview">Overview</a>
+      <a href="#update">Owner update</a>
+      <a href="#review">Drafts to review</a>
+      <a href="#outbox">Ready to send</a>
+      <a href="#inbox" class="soon">Inbox</a>
+      <a href="#calendar" class="soon">Calendar</a>
+      <span class="group">Customers</span>
+      <a href="#lead-list">Leads</a>
+      <a href="#call-list">Calls</a>
+      <a href="#contacts" class="soon">Contacts</a>
+      <a href="#jobs" class="soon">Jobs and quotes</a>
+      <a href="#marketing" class="soon">Marketing</a>
+      <span class="group">AI team</span>
+      <a href="#agents">Agents</a>
+      <a href="#rules">Corrections and rules</a>
+      <a href="#health">Run health</a>
+      <a href="#history-list">History</a>
+      <a href="#reports" class="soon">Reports</a>
+      <span class="group">Setup</span>
+      <a href="#price-list">Price list</a>
+      <a href="#integrations" class="soon">Integrations</a>
+      <a href="#team" class="soon">Team and access</a>
+      <a href="#settings" class="soon">Settings</a>
+      <a href="#help" class="soon">Help</a>
+    </nav>
+    <p>Demo with a fictional business and mock data. Nothing is ever sent.</p>
+  </aside>
+  <main>
+    <div class="run">
+      <select id="runs" aria-label="Choose a run" hidden></select>
+      <span id="run" class="pill"></span>
+      <details id="bell" class="bell">
+        <summary></summary>
+        <div class="bell-list"></div>
+      </details>
+    </div>
+    <section id="overview">
+      <div class="hero">
+        <div>
+          <h1>Good morning</h1>
+          <p id="headline" class="headline"></p>
+          <p class="lede">An AI team drafts. Code checks the facts. A person approves.</p>
+          <a class="cta" href="#review" style="margin-right: 14px">Review drafts</a>
+          <a href="watch.html" style="display: inline-block; margin-top: 10px; color: #f6eedc; font-weight: 700">Watch the 98-second demo</a>
+        </div>
+        <div id="progress"></div>
+      </div>
+      <ul id="summary" class="tiles"></ul>
+      <div class="columns">
+        <div class="panel">
+          <h3>Needs you</h3>
+          <div id="attention"></div>
+        </div>
+        <div class="panel">
+          <h3>How this morning was made</h3>
+          <ol id="flow" class="flow"></ol>
+        </div>
+      </div>
+      <p id="score" class="score"></p>
+    </section>
+    <section id="update">
+      <h2>Update for the owner</h2>
+      <div class="panel">
+        <pre id="owner-update"></pre>
+        <button id="copy-update" type="button">Copy update</button>
+      </div>
+    </section>
+    <section id="review">
+      <h2>Drafts to review</h2>
+      <div id="filters" class="filters"></div>
+      <div id="drafts"></div>
+    </section>
+    <section id="outbox">
+      <h2>Ready to send</h2>
+      <div id="approved" class="panel"></div>
+    </section>
+    <section id="lead-list">
+      <h2>Leads, most urgent first</h2>
+      <div id="leads"></div>
+    </section>
+    <section id="call-list">
+      <h2>Yesterday's calls</h2>
+      <div id="calls"></div>
+    </section>
+    <section id="agents">
+      <h2>Agents</h2>
+      <div id="team-list" class="panel"></div>
+    </section>
+    <section id="rules">
+      <h2>Corrections and learned rules</h2>
+      <div id="log" class="panel"></div>
+      <button id="reset" type="button">Start the review again</button>
+    </section>
+    <section id="health">
+      <h2>Run health</h2>
+      <div id="checks" class="panel"></div>
+    </section>
+    <section id="history-list">
+      <h2>History</h2>
+      <div id="history" class="panel"></div>
+    </section>
+    <section id="price-list">
+      <h2>Price list</h2>
+      <div id="prices"></div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="checks.js"></script>
+  <script src="actions.js"></script>
+  <script src="report.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
